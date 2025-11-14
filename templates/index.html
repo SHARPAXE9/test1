@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-6 offset-md-3">
+        <div class="card">
+            <div class="card-header">
+                <h2 class="text-center">제품 정보 입력</h2>
+            </div>
+            <div class="card-body">
+                <form method="POST" action="{{ url_for('index') }}">
+                    <div class="mb-3">
+                        <label for="name" class="form-label">품명</label>
+                        <input type="text" class="form-control" id="name" name="name" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="required_quantity" class="form-label">소요량</label>
+                        <input type="number" class="form-control" id="required_quantity" name="required_quantity" min="0" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="stock_quantity" class="form-label">재고량</label>
+                        <input type="number" class="form-control" id="stock_quantity" name="stock_quantity" min="0" required>
+                    </div>
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary">저장하기</button>
+                        <a href="{{ url_for('check_inventory') }}" class="btn btn-secondary">재고 파악하기</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
